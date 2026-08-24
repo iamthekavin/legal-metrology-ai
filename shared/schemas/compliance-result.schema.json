@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "compliance-result.schema.json",
+  "title": "Compliance Result",
+  "description": "Schema for the compliance validation result. Produced by the Compliance module.",
+  "type": "object",
+  "properties": {
+    "scanId": {
+      "type": "string",
+      "description": "Reference to the original scan request."
+    },
+    "complianceId": {
+      "type": "string",
+      "description": "Unique identifier for this compliance check."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "overallStatus": {
+      "type": "string",
+      "enum": ["compliant", "non-compliant", "partially-compliant", "error"],
+      "description": "Overall compliance status."
+    },
+    "complianceScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Compliance score as a percentage."
+    },
+    "rulesChecked": {
+      "type": "integer",
+      "description": "Total number of rules evaluated."
+    },
+    "rulesPassed": {
+      "type": "integer",
+      "description": "Number of rules that passed."
+    },
+    "rulesFailed": {
+      "type": "integer",
+      "description": "Number of rules that failed."
+    },
+    "violations": {
+      "type": "array",
+      "description": "List of detected violations.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ruleId": { "type": "string" },
+          "ruleName": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "major", "minor", "info"]
+          },
+          "message": { "type": "string" },
+          "field": { "type": "string" }
+        },
+        "required": ["ruleId", "ruleName", "severity", "message"]
+      }
+    },
+    "missingDeclarations": {
+      "type": "array",
+      "description": "List of required declarations that were not found.",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["scanId", "complianceId", "timestamp", "overallStatus"]
+}

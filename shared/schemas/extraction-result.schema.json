@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "extraction-result.schema.json",
+  "title": "Extraction Result",
+  "description": "Schema for the extracted product label information. Produced by the Extraction module.",
+  "type": "object",
+  "properties": {
+    "scanId": {
+      "type": "string",
+      "description": "Reference to the original scan request."
+    },
+    "extractionId": {
+      "type": "string",
+      "description": "Unique identifier for this extraction result."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rawText": {
+      "type": "string",
+      "description": "Full raw text extracted by OCR."
+    },
+    "declarations": {
+      "type": "object",
+      "description": "Structured declarations extracted from the label.",
+      "properties": {
+        "productName": { "type": "string" },
+        "manufacturerName": { "type": "string" },
+        "manufacturerAddress": { "type": "string" },
+        "netQuantity": { "type": "string" },
+        "mrp": { "type": "string" },
+        "dateOfManufacture": { "type": "string" },
+        "dateOfExpiry": { "type": "string" },
+        "countryOfOrigin": { "type": "string" },
+        "customerCareInfo": { "type": "string" },
+        "commonGenericName": { "type": "string" }
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Overall confidence score of the extraction."
+    }
+  },
+  "required": ["scanId", "extractionId", "timestamp"]
+}

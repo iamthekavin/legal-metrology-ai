@@ -1,0 +1,49 @@
+# ===========================================
+# Legal Metrology AI - Docker Compose
+# ===========================================
+#
+# This is a placeholder configuration.
+# Services will be added once the technology stack is finalized.
+#
+# Planned services:
+#   - app:        Main application server
+#   - db:         Database (PostgreSQL/MongoDB - TBD)
+#   - ocr:        OCR service (if self-hosted)
+#   - dashboard:  Dashboard frontend
+#
+# Usage:
+#   docker-compose up -d
+#   docker-compose down
+#
+
+version: "3.8"
+
+services:
+  # --- Application Server ---
+  # app:
+  #   build: .
+  #   ports:
+  #     - "${APP_PORT:-3000}:3000"
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - db
+
+  # --- Database ---
+  # db:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_DB: ${DB_NAME:-legal_metrology}
+  #     POSTGRES_USER: ${DB_USER:-postgres}
+  #     POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+  #   ports:
+  #     - "${DB_PORT:-5432}:5432"
+  #   volumes:
+  #     - db_data:/var/lib/postgresql/data
+
+  # Placeholder service to validate compose file
+  placeholder:
+    image: hello-world
+
+# volumes:
+#   db_data:

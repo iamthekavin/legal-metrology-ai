@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scan-request.schema.json",
+  "title": "Scan Request",
+  "description": "Schema for a product image scan request. Produced by the Scanner module.",
+  "type": "object",
+  "properties": {
+    "scanId": {
+      "type": "string",
+      "description": "Unique identifier for this scan request."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the scan was initiated."
+    },
+    "imageUrl": {
+      "type": "string",
+      "description": "URL or file path to the preprocessed product image."
+    },
+    "imageMetadata": {
+      "type": "object",
+      "description": "Metadata about the captured/uploaded image.",
+      "properties": {
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "format": { "type": "string" },
+        "sizeBytes": { "type": "integer" }
+      }
+    },
+    "source": {
+      "type": "string",
+      "enum": ["upload", "camera"],
+      "description": "How the image was captured."
+    },
+    "qualityScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Image quality score (0 = poor, 1 = excellent)."
+    }
+  },
+  "required": ["scanId", "timestamp", "imageUrl", "source"]
+}

@@ -1,0 +1,28 @@
+# ===========================================
+# CODEOWNERS - Legal Metrology AI
+# ===========================================
+#
+# This file defines code ownership for automated PR reviews.
+# Replace placeholder usernames with actual GitHub usernames.
+#
+# Format: <path-pattern> <@owner>
+#
+
+# Module Owners
+/modules/scanner/         @MEMBER1
+/modules/extraction/      @MEMBER2
+/modules/compliance/      @MEMBER3
+/modules/platform/        @MEMBER4
+/modules/dashboard/       @MEMBER5
+/modules/reports/         @MEMBER6
+
+# Shared resources require team lead approval
+/shared/                  @TEAM_LEAD
+
+# Root configuration files
+/*.md                     @TEAM_LEAD
+/*.yml                    @TEAM_LEAD
+docker-compose.yml        @TEAM_LEAD
+
+# GitHub configuration
+/.github/                 @TEAM_LEAD

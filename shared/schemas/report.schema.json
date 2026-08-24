@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report.schema.json",
+  "title": "Report",
+  "description": "Schema for a generated compliance report. Produced by the Reports module.",
+  "type": "object",
+  "properties": {
+    "reportId": {
+      "type": "string",
+      "description": "Unique identifier for this report."
+    },
+    "scanId": {
+      "type": "string",
+      "description": "Reference to the original scan request."
+    },
+    "complianceId": {
+      "type": "string",
+      "description": "Reference to the compliance result."
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["pdf", "html", "json"],
+      "description": "Format of the generated report."
+    },
+    "reportUrl": {
+      "type": "string",
+      "description": "URL or file path to the generated report file."
+    },
+    "summary": {
+      "type": "object",
+      "description": "Summary of the compliance check for the report.",
+      "properties": {
+        "overallStatus": { "type": "string" },
+        "complianceScore": { "type": "number" },
+        "totalViolations": { "type": "integer" },
+        "criticalViolations": { "type": "integer" }
+      }
+    },
+    "evidenceAttachments": {
+      "type": "array",
+      "description": "List of evidence files attached to the report.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["image", "extracted-text", "annotated-image"]
+          },
+          "url": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "required": ["type", "url"]
+      }
+    }
+  },
+  "required": ["reportId", "scanId", "complianceId", "generatedAt", "format"]
+}
